@@ -30,6 +30,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:2rem;background:lin
 .text:hover{text-decoration-thickness:3px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .row label{margin:0}
+.actions{display:flex;gap:1.25rem}
 .pair{display:grid;gap:1rem}
 .hint{font-size:.9rem;color:#555;margin-top:.4rem}
 .sealed .hint{color:#b5b5b5}

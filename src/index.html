@@ -69,7 +69,7 @@
   <section class="sealed" id="sealed-out" aria-live="polite">
     <p class="empty" id="enc-empty">Encrypted text appears here.</p>
     <div id="enc-done" hidden>
-      <div class="row"><span class="label">Encrypted text</span><button class="text" id="copy-enc">Copy</button></div>
+      <div class="row"><span class="label">Encrypted text</span><div class="actions"><button class="text" id="copy-enc">Copy</button><button class="text" id="save-enc">Download</button></div></div>
       <output id="enc-out" tabindex="0"></output>
     </div>
   </section>
@@ -96,7 +96,7 @@
 </main>
 
 <footer>
-  <p>Everything happens in this tab. Nothing is stored or sent. Copied text goes to your clipboard.</p>
+  <p>Everything happens in this tab. Nothing is sent, and nothing is saved unless you copy or download it.</p>
   <button class="text" id="clear">Clear everything</button>
 </footer>
 <script>__JS__</script>

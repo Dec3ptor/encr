@@ -145,6 +145,11 @@ $('m-enc').onclick = () => mode(true);
 $('m-dec').onclick = () => mode(false);
 $('add').onclick = () => { const e = addEntry(); resetEnc(); e.querySelector('.name').focus(); };
 $('copy-enc').onclick = () => copy($('copy-enc'), $('enc-out').textContent);
+$('save-enc').onclick = () => {
+  const url = URL.createObjectURL(new Blob([$('enc-out').textContent], { type: 'text/plain' }));
+  el('a', { href: url, download: 'encrypted.txt' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // some phones read the file late
+};
 $('clear').onclick = clearAll;
 document.querySelectorAll('[data-show]').forEach((b) => { b.onclick = () => show(b, b.textContent === 'Show'); });
 $('enc').addEventListener('input', resetEnc);

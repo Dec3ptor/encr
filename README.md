@@ -9,6 +9,7 @@ Encrypt and decrypt text with your own password, in one self-contained page. Enc
 - Everything stays in the tab's memory. There is no storage, no cookies and no server.
 - The page's Content Security Policy blocks its scripts from making network requests.
 - "Clear everything" and leaving the page both empty all fields. JavaScript can't guarantee that every copy is erased from RAM.
+- "Download" saves only the encrypted text, as `encrypted.txt`.
 - Copying puts text on the system clipboard, which some devices keep or sync.
 
 ## Options
