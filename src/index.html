@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Encrypt and decrypt text with your own password, using post-quantum cryptography. Runs entirely in your browser.">
+<link rel="icon" href="data:,">
+<title>encr</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+  <h1>encr</h1>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="m-enc" aria-pressed="true">Encrypt</button>
+    <button id="m-dec" aria-pressed="false">Decrypt</button>
+  </div>
+</header>
+
+<main id="enc">
+  <section>
+    <div>
+      <div id="entries"></div>
+      <button class="text" id="add">Add another text</button>
+    </div>
+    <div class="pair two">
+      <div>
+        <div class="row"><label for="pw">Password</label><button class="text" data-show="pw pw2" aria-pressed="false">Show</button></div>
+        <input id="pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore>
+      </div>
+      <div>
+        <div class="row"><label for="pw2">Password again</label><span class="text"></span></div>
+        <input id="pw2" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore>
+      </div>
+    </div>
+    <p class="hint" id="pw-hint">Use five or more random words. A forgotten password can’t be recovered.</p>
+    <div class="pair">
+      <div>
+        <label for="kem">Post-quantum layer</label>
+        <select id="kem" autocomplete="off">
+          <option value="3" selected>ML-KEM-1024 + X25519 hybrid</option>
+          <option value="2">ML-KEM-1024</option>
+          <option value="1">ML-KEM-768</option>
+          <option value="0">None, for a much shorter result</option>
+        </select>
+      </div>
+      <div>
+        <label for="cipher">Cipher</label>
+        <select id="cipher" autocomplete="off">
+          <option value="4" selected>Double: XChaCha20 inside AES-256</option>
+          <option value="2">AES-256-GCM-SIV</option>
+          <option value="1">AES-256-GCM</option>
+          <option value="3">XChaCha20-Poly1305</option>
+        </select>
+      </div>
+      <div>
+        <label for="hardening">Password hardening</label>
+        <select id="hardening" autocomplete="off">
+          <option value="1" selected>Argon2id, 64 MB</option>
+          <option value="2">Argon2id, 256 MB: slower to guess</option>
+        </select>
+      </div>
+    </div>
+    <p class="error" id="enc-err" role="alert" hidden></p>
+    <button class="go" id="do-enc">Encrypt</button>
+  </section>
+  <section class="sealed" id="sealed-out" aria-live="polite">
+    <p class="empty" id="enc-empty">Encrypted text appears here.</p>
+    <div id="enc-done" hidden>
+      <div class="row"><span class="label">Encrypted text</span><button class="text" id="copy-enc">Copy</button></div>
+      <output id="enc-out" tabindex="0"></output>
+    </div>
+  </section>
+</main>
+
+<main id="dec" hidden>
+  <section class="sealed">
+    <div>
+      <label for="ct">Encrypted text</label>
+      <textarea id="ct" rows="8" placeholder="encr1." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
+      <p class="hint" id="ct-info" hidden></p>
+    </div>
+    <div>
+      <div class="row"><label for="dpw">Password</label><button class="text" data-show="dpw" aria-pressed="false">Show</button></div>
+      <input id="dpw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore>
+    </div>
+    <p class="error" id="dec-err" role="alert" hidden></p>
+    <button class="go" id="do-dec">Decrypt</button>
+  </section>
+  <section aria-live="polite">
+    <p class="empty" id="dec-empty">Decrypted text appears here.</p>
+    <div id="dec-out"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Everything happens in this tab. Nothing is stored or sent. Copied text goes to your clipboard.</p>
+  <button class="text" id="clear">Clear everything</button>
+</footer>
+<script>__JS__</script>
+</body>
+</html>
